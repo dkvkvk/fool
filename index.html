@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册挑战 · 别笑你也过不了</title>
+    <meta name="description" content="别笑你也过不了第二关">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Left taunting panel -->
+        <div class="branding">
+            <div class="brand-content">
+                <div class="logo">
+                    <div class="logo-icon">🎯</div>
+                    <span class="logo-text">注册挑战</span>
+                </div>
+                <h1 class="brand-title">别笑<br><span class="gradient-text">你也过不了第二关</span></h1>
+                <p class="brand-desc">你的朋友说你连个注册表单都搞不定，来证明他错了吧！（或者证明他是对的）</p>
+                <div class="features">
+                    <div class="feature-item">
+                        <span class="feature-icon">😏</span>
+                        <span>99% 的人卡在第一步</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🧠</span>
+                        <span>据说智商130以上才能通关</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">⏱️</span>
+                        <span>最快通关记录：47分钟</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right form -->
+        <div class="form-panel">
+            <div class="progress-bar">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="step active" data-step="1"><div class="step-dot">1</div><span>基本信息</span></div>
+                    <div class="step" data-step="2"><div class="step-dot">2</div><span>密码设置</span></div>
+                    <div class="step" data-step="3"><div class="step-dot">3</div><span>安全验证</span></div>
+                </div>
+            </div>
+
+            <!-- STEP 1: 昵称 + 邮箱 -->
+            <div class="form-step active" id="step1">
+                <h2 class="form-title">先来填个名字吧</h2>
+                <p class="form-subtitle">很简单的，相信你可以的（大概）</p>
+
+                <div class="form-group" id="usernameGroup">
+                    <label>昵称</label>
+                    <div class="input-wrapper">
+                        <div class="fake-input" id="usernameDisplay">
+                            <span class="fake-placeholder" id="usernamePlaceholder">滚动鼠标滚轮选择字母...</span>
+                            <span class="typed-text" id="usernameText"></span>
+                            <span class="cursor-blink">|</span>
+                        </div>
+                        <div class="input-hint" id="usernameHint">
+                            <span class="hint-icon">🖱️</span>
+                            <span>键盘坏了，只能用滚轮选字母，一个一个来～</span>
+                        </div>
+                        <div class="wheel-indicator" id="wheelIndicator">
+                            <div class="wheel-letter" id="wheelLetter">A</div>
+                            <div class="wheel-nav">
+                                <button class="arrow-btn" id="wheelUp" type="button">▲</button>
+                                <button class="arrow-btn" id="wheelDown" type="button">▼</button>
+                            </div>
+                            <div class="wheel-actions">
+                                <button class="wheel-confirm" id="wheelConfirm">✓ 确认</button>
+                                <button class="wheel-delete" id="wheelDelete">⌫ 删除</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="emailGroup">
+                    <label>电子邮箱</label>
+                    <div class="input-wrapper">
+                        <div class="fake-input" id="emailDisplay">
+                            <span class="fake-placeholder" id="emailPlaceholder">用下面的键盘输入吧～</span>
+                            <span class="typed-text" id="emailText"></span>
+                            <span class="cursor-blink">|</span>
+                        </div>
+                        <div class="input-hint" id="emailHint">
+                            <span class="hint-icon">🔀</span>
+                            <span>每按一个键，键盘就会重新打乱，慢慢找吧哈哈哈</span>
+                        </div>
+                        <div class="virtual-keyboard" id="virtualKeyboard"></div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="nextBtn1">
+                    <span>下一步</span><span class="btn-arrow">→</span>
+                </button>
+            </div>
+
+            <!-- STEP 2: 密码(抽奖) + 确认密码(排序) -->
+            <div class="form-step" id="step2">
+                <h2 class="form-title">设置密码？哈哈哈</h2>
+                <p class="form-subtitle">你以为你能自己决定密码？天真</p>
+
+                <div class="form-group" id="passwordGroup">
+                    <label>设置密码</label>
+                    <div class="input-wrapper">
+                        <div class="fake-input" id="passwordDisplay">
+                            <span class="fake-placeholder" id="passwordPlaceholder">点"抽取"——密码由命运决定</span>
+                            <span class="typed-text" id="passwordText"></span>
+                            <span class="cursor-blink">|</span>
+                        </div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                            <span class="strength-text" id="strengthText"></span>
+                        </div>
+                        <div class="input-hint" id="passwordHint" style="display:none">
+                            <span class="hint-icon">🤖</span>
+                            <span id="passwordJudge"></span>
+                        </div>
+                        <div class="spinner-wrapper">
+                            <div class="spinner-display" id="spinnerDisplay">?</div>
+                            <div class="spinner-controls">
+                                <button class="btn-spin" id="spinBtn">🎰 抽取下一个字符</button>
+                                <button class="btn-spin-del" id="spinDelBtn">⌫ 删除末位</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="confirmGroup">
+                    <label>再次输入密码</label>
+                    <div class="input-wrapper">
+                        <div class="fake-input" id="confirmDisplay">
+                            <span class="fake-placeholder" id="confirmPlaceholder">请按正确顺序点击下方字符...</span>
+                            <span class="typed-text" id="confirmText"></span>
+                            <span class="cursor-blink">|</span>
+                        </div>
+                        <div class="input-hint" id="confirmHint">
+                            <span class="hint-icon">🧩</span>
+                            <span>按密码的顺序，依次点击下方打乱的字符来确认密码</span>
+                        </div>
+                        <div class="confirm-chars" id="confirmChars">
+                            <p class="confirm-empty">先在上面抽取密码（至少6位）</p>
+                        </div>
+                        <button class="btn-confirm-reset" id="confirmReset" style="display:none">🔄 重新排列</button>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-secondary" id="prevBtn2"><span class="btn-arrow">←</span><span>上一步</span></button>
+                    <button class="btn-primary" id="nextBtn2"><span>下一步</span><span class="btn-arrow">→</span></button>
+                </div>
+            </div>
+
+            <!-- STEP 3: 性别 + 验证码 + 条款 + 提交 -->
+            <div class="form-step" id="step3">
+                <h2 class="form-title">最后一关，别高兴太早</h2>
+                <p class="form-subtitle">能走到这里已经很不容易了，但你别想轻松过关</p>
+
+                <div class="form-group" id="genderGroup">
+                    <label>性别</label>
+                    <div class="gender-options" id="genderOptions">
+                        <button class="gender-btn" data-value="male">👨 男</button>
+                        <button class="gender-btn" data-value="female">👩 女</button>
+                        <button class="gender-btn" data-value="other">🌈 保密</button>
+                    </div>
+                    <div class="input-hint" id="genderHint" style="display:none">
+                        <span class="hint-icon">🏃</span>
+                        <span>按钮：你抓不到我的～</span>
+                    </div>
+                </div>
+
+                <div class="form-group" id="captchaGroup">
+                    <label>验证码</label>
+                    <div class="captcha-slider-wrapper">
+                        <div class="captcha-target">
+                            请精确滑动到: <span class="captcha-target-num" id="captchaTarget">----</span>
+                        </div>
+                        <div class="slider-container">
+                            <span class="slider-label">1000</span>
+                            <input type="range" id="captchaSlider" min="1000" max="9999" value="1000" step="1" class="captcha-range">
+                            <span class="slider-label">9999</span>
+                        </div>
+                        <div class="slider-value-display">当前值: <span id="sliderValue" class="slider-value">1000</span></div>
+                        <div class="input-hint" id="captchaHint" style="display:none">
+                            <span class="hint-icon">😵</span>
+                            <span id="captchaJudge"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="termsGroup">
+                    <div class="terms-wrapper" id="termsWrapper">
+                        <div class="checkbox-container" id="checkboxContainer">
+                            <input type="checkbox" id="termsCheckbox">
+                            <label for="termsCheckbox" id="termsLabel">我承认自己智商不够用 并同意 <a href="#">《认输协议》</a></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-secondary" id="prevBtn3"><span class="btn-arrow">←</span><span>上一步</span></button>
+                    <div class="submit-wrapper" id="submitWrapper">
+                        <button class="btn-submit" id="submitBtn"><span>🎉 完成注册</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FINAL -->
+            <div class="form-step" id="stepFinal">
+                <div class="final-reveal">
+                    <div class="confetti-container" id="confettiContainer"></div>
+                    <div class="reveal-emoji">🎊</div>
+                    <h2 class="reveal-title">愚人节快乐！</h2>
+                    <p class="reveal-subtitle">恭喜你竟然真的完成了<br>全球最反人类的注册流程 🤣</p>
+                    <div class="reveal-stats">
+                        <div class="stat-item"><div class="stat-number" id="statTime">0</div><div class="stat-label">花费时间（秒）</div></div>
+                        <div class="stat-item"><div class="stat-number" id="statClicks">0</div><div class="stat-label">总点击次数</div></div>
+                        <div class="stat-item"><div class="stat-number" id="statScrolls">0</div><div class="stat-label">滚轮滚动次数</div></div>
+                    </div>
+                    <p class="reveal-note">你注册了个寂寞 😎<br>这个东西根本不存在！<br>愚人节快乐！把链接发给下一个受害者吧～</p>
+                    <button class="btn-primary btn-replay" id="replayBtn"><span>🔄 再骗一个朋友</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
